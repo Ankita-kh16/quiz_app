@@ -8,7 +8,6 @@ quiz_app/
 ├── quiz_data.py        # Ready-made quizzes and questions
 ├── requirements.txt
 ├── README.md
-├── DOCUMENTATION.md    # Report content, PPT outline, viva Q&A
 ├── tests/test_app.py   # Automated tests (37 checks)
 ├── templates/          # Jinja2 pages (base.html is the common layout)
 └── static/ css/style.css, js/quiz.js, images/

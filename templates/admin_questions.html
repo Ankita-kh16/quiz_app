@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Questions{% endblock %}
+{% block content %}
+<h2>{{ quiz.title }} - Questions</h2>
+<a href="{{ url_for('admin_dashboard') }}">&laquo; Back to quizzes</a>
+<div class="card"><h3>{{ 'Edit Question' if q else 'Add Question' }}</h3>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Question<textarea name="question_text" rows="2" required>{{ q.question_text if q }}</textarea></label>
+  <div class="grid2">
+  {% for o in ['a','b','c','d'] %}
+    <label>Option {{ o.upper() }}<input name="option_{{ o }}" required value="{{ q['option_' ~ o] if q }}"></label>
+  {% endfor %}</div>
+  <label>Correct Option<select name="correct_option" required>
+    <option value="">-- select --</option>
+    {% for o in ['A','B','C','D'] %}<option value="{{ o }}" {{ 'selected' if q and q.correct_option==o }}>{{ o }}</option>{% endfor %}
+  </select></label>
+  <button class="btn">{{ 'Update' if q else 'Add Question' }}</button>
+</form></div>
+{% for qq in questions %}
+<div class="card"><b>{{ loop.index }}. {{ qq.question_text }}</b>
+  <p>A) {{ qq.option_a }} &nbsp; B) {{ qq.option_b }} &nbsp; C) {{ qq.option_c }} &nbsp; D) {{ qq.option_d }}</p>
+  <p class="muted">Correct: {{ qq.correct_option }}</p>
+  <div class="row"><a class="btn small outline" href="{{ url_for('edit_question', qid=qq.id) }}">Edit</a>
+  <form method="post" action="{{ url_for('delete_question', qid=qq.id) }}" onsubmit="return confirm('Delete this question?')">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small danger">Delete</button></form></div></div>
+{% endfor %}
+{% endblock %}

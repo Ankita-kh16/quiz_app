@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}History{% endblock %}
+{% block content %}
+<h2>My Quiz History</h2>
+<div class="card table-wrap"><table>
+<tr><th>#</th><th>Quiz</th><th>Score</th><th>Percentage</th><th>Date</th><th></th></tr>
+{% for r in rows %}
+<tr><td>{{ loop.index }}</td><td>{{ r.title }}</td><td>{{ r.correct }}/{{ r.total }}</td><td>{{ r.percentage }}%</td>
+<td>{{ r.attempted_at }}</td><td><a href="{{ url_for('result', attempt_id=r.id) }}">View</a></td></tr>
+{% else %}<tr><td colspan="6">You have not attempted any quiz yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

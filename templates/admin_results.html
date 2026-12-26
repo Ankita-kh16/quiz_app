@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}All Results{% endblock %}
+{% block content %}
+<h2>All Student Results</h2>
+<div class="card table-wrap"><table>
+<tr><th>Student</th><th>Email</th><th>Quiz</th><th>Score</th><th>%</th><th>Date</th></tr>
+{% for r in rows %}
+<tr><td>{{ r.name }}</td><td>{{ r.email }}</td><td>{{ r.title }}</td><td>{{ r.correct }}/{{ r.total }}</td><td>{{ r.percentage }}%</td><td>{{ r.attempted_at }}</td></tr>
+{% else %}<tr><td colspan="6">No attempts yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

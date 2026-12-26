@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Result{% endblock %}
+{% block content %}
+<div class="card center">
+  <h2>{{ att.title }} - Result</h2>
+  <div class="score {{ 'pass' if att.percentage >= 50 else 'fail' }}">{{ att.percentage }}%</div>
+  <div class="grid3">
+    <div class="stat"><b>{{ att.total }}</b><span>Total Questions</span></div>
+    <div class="stat"><b>{{ att.correct }}</b><span>Correct</span></div>
+    <div class="stat"><b>{{ wrong }}</b><span>Incorrect</span></div>
+  </div>
+  <div class="row"><a class="btn" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+  <a class="btn outline" href="{{ url_for('history') }}">View History</a></div>
+</div>
+<h3>Answer Review</h3>
+{% for r in review %}
+<div class="card review {{ 'ok' if r.is_correct else 'bad' }}">
+  <b>Q{{ loop.index }}. {{ r.question_text }}</b>
+  <p>Your answer: {{ r.selected_option or 'Not answered' }} &middot; Correct answer: {{ r.correct_option }}</p>
+</div>
+{% endfor %}
+{% endblock %}

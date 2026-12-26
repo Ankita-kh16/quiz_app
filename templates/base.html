@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Online Quiz{% endblock %} | Online Quiz Application</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="{{ url_for('index') }}">&#10068; QuizMaster</a>
+  <nav>
+    {% if session.role == 'admin' %}
+      <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+      <a href="{{ url_for('admin_results') }}">Results</a>
+    {% elif session.user_id %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('history') }}">History</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+      <a href="{{ url_for('admin_login') }}">Admin</a>
+    {% endif %}
+    {% if session.user_id %}<a class="btn small" href="{{ url_for('logout') }}">Logout ({{ session.name }})</a>{% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in msgs %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">Online Quiz Application &middot; MCA Industrial Training Project</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

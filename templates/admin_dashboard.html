@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="grid4">
+  <div class="stat card"><b>{{ stats.users }}</b><span>Students</span></div>
+  <div class="stat card"><b>{{ stats.quizzes }}</b><span>Quizzes</span></div>
+  <div class="stat card"><b>{{ stats.questions }}</b><span>Questions</span></div>
+  <div class="stat card"><b>{{ stats.attempts }}</b><span>Attempts</span></div>
+</div>
+<div class="row between"><h3>Quizzes</h3><a class="btn" href="{{ url_for('quiz_form') }}">+ Add Quiz</a></div>
+<div class="card table-wrap"><table>
+<tr><th>Title</th><th>Category</th><th>Questions</th><th>Actions</th></tr>
+{% for q in quizzes %}
+<tr><td>{{ q.title }}</td><td>{{ q.category }}</td><td>{{ q.qcount }}</td><td class="row">
+  <a class="btn small" href="{{ url_for('quiz_questions', quiz_id=q.id) }}">Questions</a>
+  <a class="btn small outline" href="{{ url_for('quiz_form', quiz_id=q.id) }}">Edit</a>
+  <form method="post" action="{{ url_for('delete_quiz', quiz_id=q.id) }}" onsubmit="return confirm('Delete this quiz and all its questions?')">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small danger">Delete</button></form>
+</td></tr>
+{% else %}<tr><td colspan="4">No quizzes yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

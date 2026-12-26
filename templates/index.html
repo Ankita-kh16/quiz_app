@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero card">
+  <h1>Online Quiz Application</h1>
+  <p>Test your knowledge with multiple-choice quizzes, get instant scores and track your progress over time.</p>
+  <div class="row">
+    {% if session.user_id %}
+      <a class="btn" href="{{ url_for('admin_dashboard' if session.role=='admin' else 'dashboard') }}">Go to Dashboard</a>
+    {% else %}
+      <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+      <a class="btn outline" href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+  </div>
+</section>
+<section class="grid3">
+  <div class="card"><h3>&#128221; Take Quizzes</h3><p>Answer MCQs one at a time with Next and Previous buttons.</p></div>
+  <div class="card"><h3>&#9989; Instant Results</h3><p>Scores are calculated securely on the server.</p></div>
+  <div class="card"><h3>&#128200; Track History</h3><p>Review all your previous attempts anytime.</p></div>
+</section>
+{% endblock %}

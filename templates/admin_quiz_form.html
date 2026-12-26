@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Quiz{% endblock %}
+{% block content %}
+<div class="card narrow"><h2>{{ 'Edit Quiz' if quiz else 'Add New Quiz' }}</h2>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Title<input name="title" required minlength="3" value="{{ request.form.title or (quiz.title if quiz) or '' }}"></label>
+  <label>Description<textarea name="description" rows="3">{{ request.form.description or (quiz.description if quiz) or '' }}</textarea></label>
+  <label>Category<input name="category" list="cats" value="{{ request.form.category or (quiz.category if quiz) or 'General' }}">
+    <datalist id="cats">{% for c in cats %}<option value="{{ c }}">{% endfor %}</datalist></label>
+  <button class="btn full">Save Quiz</button>
+</form></div>
+{% endblock %}
